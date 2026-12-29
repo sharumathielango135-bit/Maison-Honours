@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff · OFFTHREAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="panel-top">
+    <div><div class="brand">OFFTHREAD</div><p class="sub" id="hello">Staff</p></div>
+    <button class="x hide" id="logout">Log out</button>
+  </div>
+
+  <div class="box" id="loginBox">
+    <input id="email" type="email" placeholder="Email" />
+    <input id="pass" type="password" placeholder="Password" />
+    <button id="login">Log in</button>
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="box">
+      <h2>Attendance</h2>
+      <p id="status"></p>
+      <div class="row"><button id="in">Check in</button><button id="out">Check out</button></div>
+    </div>
+    <div class="box" id="addBox"></div>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase-config.js";
+import { mountAddItem } from "./items.js";
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toLocaleDateString("en-CA");
+const t = x => x.toDate().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+let me, unsub;
+
+$("login").onclick = () => signInWithEmailAndPassword(auth, $("email").value, $("pass").value)
+  .catch(() => $("msg").textContent = "Wrong email or password.");
+$("logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  let ok = false;
+  if (user) {
+    const u = (await getDoc(doc(db, "users", user.uid))).data();
+    ok = !!u && u.role === "staff" && u.active === true;
+    if (ok) me = { uid: user.uid, name: u.name };
+    else { $("msg").textContent = "You don't have staff access. Ask the owner."; signOut(auth); }
+  }
+  $("loginBox").classList.toggle("hide", ok);
+  $("panel").classList.toggle("hide", !ok);
+  $("logout").classList.toggle("hide", !ok);
+  if (unsub) unsub();
+  if (ok) {
+    const h = new Date().getHours();
+    $("hello").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + ", " + me.name;
+    mountAddItem($("addBox"), () => me.name);
+    unsub = onSnapshot(doc(db, "attendance", me.uid + "_" + today()), s => {
+      const a = s.data();
+      $("status").textContent = !a ? "Not checked in today." : a.checkOut ? `Checked in ${t(a.checkIn)} · checked out ${t(a.checkOut)}` : `Checked in at ${a.checkIn ? t(a.checkIn) : "..."}`;
+      $("in").disabled = !!a;
+      $("out").disabled = !a || !!a.checkOut;
+    });
+  }
+});
+
+$("in").onclick = () => setDoc(doc(db, "attendance", me.uid + "_" + today()), { uid: me.uid, name: me.name, date: today(), checkIn: serverTimestamp(), checkOut: null });
+$("out").onclick = () => updateDoc(doc(db, "attendance", me.uid + "_" + today()), { checkOut: serverTimestamp() });
+</script>
+</body>
+</html>

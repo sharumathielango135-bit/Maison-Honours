@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFFTHREAD · Men’s Gen Z Thrift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">OFFTHREAD</div>
+  <button class="cart-btn" id="openCart">Cart <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero">
+  <div class="hero-roll" id="heroRoll" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Men’s Gen Z thrift · 1-of-1 pieces</p>
+    <h1>Worn once.<br /><span>Styled forever.</span></h1>
+    <p>Hoodies, jackets, oversized shirts and boxy fits. Measurements on every piece, so you know exactly how it fits.</p>
+    <a class="cta" href="#shop">Shop new drops</a>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-in">
+  <span>1-OF-1 PIECES</span><span>MEASUREMENTS ON EVERY ITEM</span><span>ORDER ON WHATSAPP</span><span>NEW DROPS DAILY</span>
+  <span>1-OF-1 PIECES</span><span>MEASUREMENTS ON EVERY ITEM</span><span>ORDER ON WHATSAPP</span><span>NEW DROPS DAILY</span>
+</div></div>
+
+<main class="shop" id="shop">
+  <div class="controls">
+    <input class="search" id="search" placeholder="Search hoodies, jackets, shirts..." />
+    <select class="size-select" id="sizeFilter">
+      <option value="All">All sizes</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© OFFTHREAD · Every piece is 1-of-1. Order on WhatsApp.</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h2>Your Cart</h2><button class="close-btn" id="closeCart">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Order on WhatsApp</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-pics">
+      <div class="modal-view">
+        <img id="modalImg" src="" alt="" />
+        <button class="nav prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+        <button class="nav next" id="nextPhoto" aria-label="Next photo">›</button>
+      </div>
+      <div class="thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal-info">
+      <div class="cat" id="modalCat"></div>
+      <h2 id="modalName"></h2>
+      <p id="modalMeta"></p>
+      <p id="modalMeasure"></p>
+      <p id="modalFlaw"></p>
+      <div class="price" id="modalPrice"></div>
+      <div class="modal-actions">
+        <button class="add-btn" id="modalAdd">Add to cart</button>
+        <button class="close-btn" id="modalClose">×</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <h2 id="wHi">Welcome 👋</h2>
+    <p>You’ve found <b>OFFTHREAD</b>. Every piece here is 1-of-1, so when you love it, grab it before it’s gone.</p>
+    <input id="wName" placeholder="Your name (optional)" />
+    <button class="cta" id="wGo">Start shopping</button>
+  </div>
+</div>
+
+<script type="module" src="shop.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>
